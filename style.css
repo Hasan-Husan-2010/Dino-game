@@ -1,0 +1,162 @@
+body {
+  margin: 0;
+  padding: 0;
+  background: #f7f7f7;
+  font-family: Arial, sans-serif;
+}
+
+html, body {
+  touch-action: none;
+}
+
+.game {
+  width: 600px;
+  height: 200px;
+  border: 2px solid #333;
+  margin: 50px auto;
+  position: relative;
+  background: white;
+  overflow: hidden;
+}
+
+#score {
+  position: absolute;
+  top: 5px;
+  right: 10px;
+  font-weight: bold;
+}
+
+#dino {
+  position: absolute;
+  bottom: 0;
+  left: 50px;
+  width: 44.5px;
+  height: 46.3px;
+  background: url("img/dino.png") 0 0 no-repeat;
+  background-size: 175px 47px; /* 44px * 4 frames */
+  animation: run 0.4s steps(3) infinite; /* frames 1–3 */
+}
+
+@keyframes run {
+  from { background-position-x: 0; }
+  to { background-position-x: -132px; }
+}
+
+.stop {
+  animation: none !important;
+  background-position-x: -132px !important;
+}
+
+.cactusDynamic {
+  position: absolute;
+  bottom: 0;
+  background: url("img/cactus.png") center bottom no-repeat;
+  background-size: contain ;
+}
+
+#game-over {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+#game-over .panel {
+  background: white;
+  color: #333;
+  padding: 30px 40px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  animation: fadeIn 0.5s ease;
+}
+
+#game-over h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+#game-over p {
+  font-size: 20px;
+  margin-bottom: 20px;
+  color: #555;
+}
+
+#game-over button {
+  background: #ff5252;
+  color: white;
+  font-weight: bold;
+  padding: 12px 24px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+
+#game-over button:hover {
+  background: #ff7979;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+@media (max-width: 480px) {
+  body {
+    background: #e0e0e0;
+    font-size: 14px;
+  }
+
+  #score {
+    top: 5px;
+    right: 5px;
+    font-size: 12px;
+  }
+
+  #dino {
+    width: 36px;
+    height: 38px;
+    background-size: 144px 38px;
+    background-position-x: 0;
+    animation: run-small 0.4s steps(3) infinite;
+    left: 30px;
+  }
+
+  @keyframes run-small {
+    from { background-position-x: 0; }
+    to { background-position-x: -108px; }
+  }
+
+  .cactusDynamic {
+    background-size: contain;
+  }
+
+  #game-over .panel {
+    width: 90%;
+    padding: 20px;
+  }
+
+  #game-over h2 {
+    font-size: 22px;
+  }
+
+  #game-over p {
+    font-size: 16px;
+  }
+
+  #game-over button {
+    font-size: 14px;
+    padding: 10px 20px;
+  }
+  .stop {
+    animation: none !important;
+    background-position-x: -112px !important;
+  }
+}
